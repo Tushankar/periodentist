@@ -69,13 +69,15 @@ const stats = [
 
 const Doctors = () => (
   <div>
-    {/* Hero — Cinematic dark banner */}
-    <section className="relative mt-[64px] overflow-hidden">
-      <div className="absolute inset-0 bg-gradient-to-br from-primary via-primary/95 to-primary/80" />
+    {/* Hero */}
+    <section className="relative min-h-[88vh] flex flex-col justify-end overflow-hidden pt-[60px]">
+      <div className="absolute inset-0 bg-gradient-to-br from-[hsl(214_85%_5%)] via-[hsl(214_85%_7%/0.95)] to-[hsl(214_85%_8%/0.8)]" />
       {/* Subtle pattern overlay */}
-      <div className="absolute inset-0 opacity-[0.04]" style={{ backgroundImage: "radial-gradient(circle at 1px 1px, white 1px, transparent 0)", backgroundSize: "32px 32px" }} />
+      <div className="absolute inset-0 opacity-[0.03]" style={{ backgroundImage: "radial-gradient(circle at 1px 1px, white 1px, transparent 0)", backgroundSize: "28px 28px" }} />
+      {/* Gold top accent line */}
+      <div className="absolute top-[60px] left-0 right-0 h-px bg-gradient-to-r from-transparent via-[hsl(36_72%_52%/0.5)] to-transparent" />
 
-      <div className="container-wide px-5 md:px-6 relative z-10 py-16 md:py-24 lg:py-28">
+      <div className="container-wide px-5 md:px-8 relative z-10 pt-14 pb-16 md:pt-20 md:pb-24">
         <div className="grid lg:grid-cols-2 gap-10 items-center">
           {/* Left content */}
           <motion.div
@@ -83,27 +85,27 @@ const Doctors = () => (
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
           >
-            <div className="inline-flex items-center gap-2 bg-primary-foreground/10 backdrop-blur-md border border-primary-foreground/20 rounded-full px-4 py-2 mb-6">
-              <Stethoscope className="w-4 h-4 text-accent" />
-              <span className="text-sm font-semibold text-primary-foreground">Specialist-Led Periodontal Care</span>
+            <div className="inline-flex items-center gap-2 bg-[hsl(36_72%_52%/0.12)] border border-[hsl(36_72%_52%/0.3)] rounded-full px-4 py-1.5 mb-6">
+              <Stethoscope className="w-3.5 h-3.5 text-[hsl(36_72%_58%)]" />
+              <span className="text-[12px] font-semibold text-[hsl(36_72%_68%)] tracking-wide">Specialist-Led Periodontal Care</span>
             </div>
 
-            <h1 className="text-3xl sm:text-4xl md:text-5xl font-heading font-extrabold text-primary-foreground leading-[1.08] mb-5">
+            <h1 className="text-3xl sm:text-4xl md:text-5xl font-heading font-extrabold text-white leading-[1.06] mb-5 tracking-tight">
               Your Gums Deserve{" "}
-              <span className="text-accent">Specialists,</span>{" "}
+              <span className="text-[hsl(36_72%_58%)]">Specialists,</span>{" "}
               Not Generalists.
             </h1>
 
-            <p className="text-primary-foreground/60 leading-relaxed mb-8 max-w-lg text-sm md:text-base">
+            <p className="text-white/50 leading-relaxed mb-8 max-w-lg text-sm md:text-[15px]">
               Two board-certified periodontists with decades of combined experience in implant surgery, gum disease treatment, and tissue regeneration. Get the precision care your case requires.
             </p>
 
             <div className="flex flex-col sm:flex-row gap-3">
               <Link to="/contact">
-                <Button variant="gold" size="lg" className="rounded-xl px-8 min-h-[52px] text-base w-full sm:w-auto">
-                  <Calendar className="w-5 h-5 mr-1" />
+                <Button className="bg-[hsl(36_72%_52%)] hover:bg-[hsl(36_72%_46%)] text-white font-semibold rounded-xl px-8 h-12 text-[15px] shadow-[0_0_32px_hsl(36_72%_52%/0.4)] hover:shadow-[0_0_44px_hsl(36_72%_52%/0.6)] transition-all gap-2 w-full sm:w-auto">
+                  <Calendar className="w-4 h-4" />
                   Book a 1:1 Consultation
-                  <ArrowRight className="w-4 h-4 ml-1" />
+                  <ArrowRight className="w-4 h-4" />
                 </Button>
               </Link>
             </div>
@@ -124,16 +126,16 @@ const Doctors = () => (
                 transition={{ delay: 0.3 + i * 0.15 }}
                 className="relative group"
               >
-                <div className="w-[160px] sm:w-[200px] md:w-[220px] rounded-2xl overflow-hidden border-2 border-primary-foreground/10 group-hover:border-accent/40 transition-colors duration-300">
+                <div className="w-[160px] sm:w-[200px] md:w-[220px] rounded-2xl overflow-hidden border-2 border-white/10 group-hover:border-[hsl(36_72%_52%/0.5)] transition-colors duration-300">
                   <img
                     src={doc.image}
                     alt={`Dr. ${doc.name}`}
                     className="w-full aspect-[3/4] object-cover"
                     loading="lazy"
                   />
-                  <div className="absolute bottom-0 inset-x-0 bg-gradient-to-t from-primary/90 via-primary/50 to-transparent p-4 pt-12">
-                    <p className="font-heading font-bold text-primary-foreground text-sm">Dr. {doc.name.split(" ")[0]}</p>
-                    <p className="text-accent text-xs font-medium">{doc.title}</p>
+                  <div className="absolute bottom-0 inset-x-0 bg-gradient-to-t from-[hsl(214_85%_5%)] via-[hsl(214_85%_6%/0.7)] to-transparent p-4 pt-12">
+                    <p className="font-heading font-bold text-white text-sm">Dr. {doc.name.split(" ")[0]}</p>
+                    <p className="text-[hsl(36_72%_58%)] text-xs font-medium">{doc.title}</p>
                   </div>
                 </div>
               </motion.div>
@@ -149,15 +151,15 @@ const Doctors = () => (
           className="mt-12 grid grid-cols-2 md:grid-cols-4 gap-4"
         >
           {stats.map((s) => (
-            <div key={s.label} className="bg-primary-foreground/[0.06] backdrop-blur-sm rounded-xl p-4 text-center border border-primary-foreground/10">
-              <p className="font-heading font-extrabold text-accent text-2xl md:text-3xl">{s.value}</p>
-              <p className="text-xs text-primary-foreground/50 mt-1">{s.label}</p>
+            <div key={s.label} className="bg-white/[0.05] rounded-xl p-4 text-center border border-white/8 hover:border-[hsl(36_72%_52%/0.3)] transition-colors">
+              <p className="font-heading font-extrabold text-[hsl(36_72%_58%)] text-2xl md:text-3xl">{s.value}</p>
+              <p className="text-xs text-white/40 mt-1">{s.label}</p>
             </div>
           ))}
         </motion.div>
       </div>
 
-      <div className="absolute bottom-0 left-0 right-0 h-6 bg-background rounded-t-[2rem]" />
+      <div className="absolute bottom-0 left-0 right-0 h-16 bg-gradient-to-t from-background to-transparent" />
     </section>
 
     {/* Why a Specialist */}
