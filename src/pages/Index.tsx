@@ -68,69 +68,83 @@ const Index = () => {
     <div>
       {/* HERO — CONVERSION CRITICAL */}
       <section className="relative mt-[64px] overflow-hidden bg-background">
-        <div className="container-wide px-4 md:px-6 relative z-10 py-6 md:py-8 lg:py-12">
-          <div className="grid lg:grid-cols-2 gap-5 lg:gap-8 items-stretch min-h-[60vh] lg:min-h-[75vh]">
+        <div className="absolute inset-0 opacity-[0.02]" style={{ backgroundImage: "radial-gradient(circle at 1px 1px, black 1px, transparent 0)", backgroundSize: "24px 24px" }} />
+        <div className="absolute top-0 right-0 w-[50vw] h-[50vh] bg-primary/5 rounded-full blur-3xl -translate-y-1/2 translate-x-1/4 pointer-events-none" />
+        
+        <div className="container-wide px-5 md:px-8 relative z-10 py-10 md:py-16 lg:py-24">
+          <div className="grid lg:grid-cols-2 gap-10 lg:gap-16 items-center min-h-[65vh]">
             {/* Left - Content */}
             <motion.div
               initial={{ opacity: 0, x: -30 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.7, ease: "easeOut" }}
-              className="bg-primary/[0.06] rounded-2xl md:rounded-3xl p-6 md:p-10 lg:p-12 flex flex-col justify-between"
+              className="flex flex-col max-w-2xl"
             >
               <div>
                 <motion.div
                   initial={{ opacity: 0, y: -10 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.4, delay: 0.2 }}
-                  className="inline-flex items-center gap-2 bg-background rounded-full px-4 py-2 card-shadow mb-6 md:mb-8"
+                  className="inline-flex items-center gap-2 bg-accent/10 rounded-md px-4 py-2 border border-accent/20 mb-6 md:mb-8"
                 >
                   <Star className="w-4 h-4 text-accent fill-accent" />
-                  <span className="text-sm font-semibold text-primary">Specialist-Led Care · 7,000+ Procedures</span>
+                  <span className="text-sm font-medium text-accent">Board-Certified Periodontists</span>
                 </motion.div>
 
-                <h1 className="text-2xl sm:text-3xl md:text-4xl lg:text-[2.8rem] font-heading font-extrabold text-primary leading-[1.08] mb-4 md:mb-5">
-                  Stop Gum Disease Before It Costs You Your Teeth.
+                <h1 className="text-4xl sm:text-5xl lg:text-[3.5rem] font-heading font-extrabold text-foreground leading-[1.05] tracking-tight mb-5 md:mb-6">
+                  Expert Care For Your <br className="hidden lg:block"/> Gum Health & Implants.
                 </h1>
 
-                <p className="text-muted-foreground leading-relaxed mb-6 md:mb-8 max-w-md text-sm md:text-base">
-                  Specialized periodontal and implant care for patients dealing with bleeding gums, bone loss, and missing teeth — treated with precision and long-term results.
+                <p className="text-muted-foreground leading-relaxed mb-8 md:mb-10 text-base md:text-lg">
+                  Specialized periodontal and implant care for patients dealing with bleeding gums, bone loss, and missing teeth. We treat the disease with precision for long-term health and beautiful smiles.
                 </p>
 
                 <motion.div
                   initial={{ opacity: 0, y: 15 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.5, delay: 0.4 }}
-                  className="flex flex-col sm:flex-row gap-3 mb-8 md:mb-10"
+                  className="flex flex-col sm:flex-row items-center gap-4 mb-10 md:mb-12"
                 >
-                  <Link to="/contact">
-                    <Button variant="hero-primary" size="lg" className="rounded-xl px-8 min-h-[48px] w-full sm:w-auto">Book Your Consultation</Button>
+                  <Link to="/contact" className="w-full sm:w-auto">
+                    <Button variant="default" size="lg" className="rounded-full px-8 h-14 w-full sm:w-auto text-base shadow-sm">
+                      Book Your Consultation <ArrowRight className="w-4 h-4 ml-1.5" />
+                    </Button>
                   </Link>
-                  <a href="#eligibility">
-                    <Button variant="hero-secondary" size="lg" className="rounded-xl px-8 min-h-[48px] w-full sm:w-auto">Check If You're a Candidate</Button>
+                  <a href="#eligibility" className="w-full sm:w-auto">
+                    <Button variant="outline" size="lg" className="rounded-full px-8 h-14 w-full sm:w-auto text-base">
+                      Check Qualifications
+                    </Button>
                   </a>
                 </motion.div>
               </div>
 
-              {/* Bottom mini cards */}
+              {/* Trust Indicators */}
               <motion.div
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.5, delay: 0.6 }}
-                className="grid grid-cols-2 gap-3 md:gap-4"
+                className="flex items-center gap-6 md:gap-8 pt-6 border-t border-border"
               >
-                <div className="bg-accent/15 rounded-xl md:rounded-2xl p-3 md:p-4 flex flex-col gap-2 md:gap-3 relative overflow-hidden">
-                  <p className="font-heading font-bold text-primary text-xs md:text-sm leading-tight">Board-Certified<br />Periodontists</p>
-                  <Link to="/doctors" className="w-7 h-7 md:w-8 md:h-8 rounded-full bg-primary flex items-center justify-center">
-                    <ArrowRight className="w-3.5 h-3.5 md:w-4 md:h-4 text-primary-foreground" />
-                  </Link>
-                  <img src={drHai} alt="Dr. Hai Nguyen, DDS MS" className="absolute -bottom-2 -right-2 w-16 h-16 md:w-20 md:h-20 rounded-full object-cover object-top opacity-80" loading="lazy" />
+                <div className="flex items-center gap-3">
+                  <div className="flex -space-x-2">
+                    <img src={drHai} alt="Dr. Hai" className="w-10 h-10 rounded-full border-2 border-background object-cover bg-muted" />
+                    <img src={drThomas} alt="Dr. Thomas" className="w-10 h-10 rounded-full border-2 border-background object-cover bg-muted" />
+                  </div>
+                  <div className="flex flex-col">
+                    <span className="text-sm font-bold text-foreground">DDS & MS</span>
+                    <span className="text-xs text-muted-foreground">Trained Specialists</span>
+                  </div>
                 </div>
-                <div className="bg-accent/10 rounded-xl md:rounded-2xl p-3 md:p-4 flex flex-col gap-2 md:gap-3 relative overflow-hidden">
-                  <p className="font-heading font-bold text-primary text-xs md:text-sm leading-tight">DDS + MS<br />Trained Specialists</p>
-                  <Link to="/doctors" className="w-7 h-7 md:w-8 md:h-8 rounded-full bg-primary flex items-center justify-center">
-                    <ArrowRight className="w-3.5 h-3.5 md:w-4 md:h-4 text-primary-foreground" />
-                  </Link>
-                  <img src={drThomas} alt="Dr. Thomas Nguyen, DDS MS" className="absolute -bottom-2 -right-2 w-16 h-16 md:w-20 md:h-20 rounded-full object-cover object-top opacity-80" loading="lazy" />
+                
+                <div className="w-px h-10 bg-border" />
+                
+                <div className="flex flex-col">
+                  <div className="flex items-center gap-1 mb-1">
+                    {[1, 2, 3, 4, 5].map((i) => (
+                      <Star key={i} className="w-4 h-4 text-[#FBBC05] fill-[#FBBC05]" />
+                    ))}
+                  </div>
+                  <span className="text-xs text-muted-foreground"><span className="font-semibold text-foreground">5.0</span> Google Reviews</span>
                 </div>
               </motion.div>
             </motion.div>
@@ -140,26 +154,26 @@ const Index = () => {
               initial={{ opacity: 0, scale: 0.95 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ duration: 0.8, delay: 0.3 }}
-              className="relative rounded-2xl md:rounded-3xl overflow-hidden flex flex-col"
+              className="relative flex rounded-xl overflow-hidden shadow-md border border-border h-[400px] lg:h-[600px] w-full mt-4 lg:mt-0"
             >
-              <div className="relative flex-1 min-h-[280px] md:min-h-[400px]">
-                <img src={smileAfter} alt="Patient smiling after successful implant procedure" className="absolute inset-0 w-full h-full object-cover" />
-                <div className="absolute bottom-0 left-0 right-0 h-32 bg-gradient-to-t from-primary/60 to-transparent" />
+              <div className="relative flex-1 w-full h-full">
+                <img src={smileAfter} alt="Patient smiling confidently" className="absolute inset-0 w-full h-full object-cover object-center" />
+                <div className="absolute inset-0 bg-gradient-to-t from-background/80 via-transparent to-transparent opacity-80" />
               </div>
               <motion.div
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.5, delay: 0.8 }}
-                className="absolute bottom-3 left-3 right-3 md:bottom-4 md:left-4 md:right-4 grid grid-cols-3 gap-2 md:gap-3"
+                className="absolute bottom-4 left-4 right-4 grid grid-cols-3 gap-2 md:gap-4"
               >
                 {[
-                  { value: "20+", label: "Years in Practice" },
-                  { value: "7,000+", label: "Successful Cases" },
-                  { value: "5.0", label: "Google Rating" },
+                  { value: "20+", label: "Years Experience" },
+                  { value: "New", label: "Technology" },
+                  { value: "5.0 ★", label: "Patient Rating" },
                 ].map((stat) => (
-                  <div key={stat.label} className="bg-background/95 backdrop-blur-md rounded-lg md:rounded-xl px-2 md:px-4 py-2 md:py-3 text-center">
-                    <p className="font-heading font-extrabold text-primary text-sm md:text-lg leading-tight">{stat.value}</p>
-                    <p className="text-[10px] md:text-[11px] text-muted-foreground mt-0.5">{stat.label}</p>
+                  <div key={stat.label} className="bg-card/95 backdrop-blur-md rounded-md border border-border px-2 md:px-4 py-3 md:py-4 text-center shadow-sm">
+                    <p className="font-heading font-bold text-foreground text-sm flex items-center justify-center md:text-xl mb-0.5">{stat.value}</p>
+                    <p className="text-[10px] md:text-xs font-medium text-muted-foreground uppercase tracking-wide">{stat.label}</p>
                   </div>
                 ))}
               </motion.div>
@@ -169,32 +183,32 @@ const Index = () => {
       </section>
 
       {/* PAIN → SOLUTION (Emotional Trigger) */}
-      <section className="section-padding gradient-navy overflow-hidden">
+      <section className="section-padding bg-navy overflow-hidden">
         <div className="container-wide grid lg:grid-cols-2 gap-10 lg:gap-16 items-center">
           <ScrollReveal>
-            <span className="text-accent font-heading font-semibold text-sm tracking-wider uppercase mb-3 block">Recognize the Signs</span>
+            <span className="text-accent font-semibold text-sm tracking-wide uppercase mb-3 block">Recognize the Signs</span>
             <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-heading font-bold text-primary-foreground leading-[1.1] mb-5 md:mb-6">
               These Symptoms Won't Resolve on Their Own.
             </h2>
-            <p className="text-primary-foreground/60 mb-4 max-w-md text-sm md:text-base">
+            <p className="text-primary-foreground/70 mb-4 max-w-md text-sm md:text-base">
               Every week you wait, the damage progresses. Gum disease is silent, irreversible, and the #1 cause of adult tooth loss.
             </p>
-            <p className="text-primary-foreground/80 font-heading font-semibold text-sm mb-6 md:mb-8">
+            <p className="text-primary-foreground/90 font-medium text-sm mb-6 md:mb-8">
               We don't just clean teeth. We treat the root cause.
             </p>
             <Link to="/contact">
-              <Button variant="gold" className="min-h-[48px]">Get a Personalized Treatment Plan <ArrowRight className="w-4 h-4 ml-1" /></Button>
+              <Button variant="hero-primary" className="min-h-[48px] rounded-md text-base px-6">Get a Personalized Treatment Plan <ArrowRight className="w-4 h-4 ml-1" /></Button>
             </Link>
           </ScrollReveal>
           <div className="grid grid-cols-2 gap-3 md:gap-4">
             {problems.map((p, i) => (
               <ScrollReveal key={p.title} delay={i * 0.1}>
-                <div className="bg-primary-foreground/5 backdrop-blur-sm border border-primary-foreground/10 rounded-xl md:rounded-2xl p-4 md:p-5 hover-lift h-full">
-                  <div className="w-9 h-9 md:w-10 md:h-10 rounded-lg bg-destructive/20 flex items-center justify-center mb-3">
+                <div className="bg-primary-foreground/5 border border-primary-foreground/10 rounded-md p-4 md:p-5 h-full">
+                  <div className="w-9 h-9 md:w-10 md:h-10 rounded-md bg-destructive/10 flex items-center justify-center mb-3">
                     <p.icon className="w-4 h-4 md:w-5 md:h-5 text-destructive" />
                   </div>
                   <h3 className="font-heading font-bold text-primary-foreground text-xs md:text-sm mb-1.5">{p.title}</h3>
-                  <p className="text-[11px] md:text-xs text-primary-foreground/50 leading-relaxed">{p.desc}</p>
+                  <p className="text-[11px] md:text-xs text-primary-foreground/60 leading-relaxed">{p.desc}</p>
                 </div>
               </ScrollReveal>
             ))}
@@ -203,23 +217,23 @@ const Index = () => {
       </section>
 
       {/* PROCESS (Remove Fear → Increase Bookings) */}
-      <section className="section-padding relative">
+      <section className="section-padding relative bg-background">
         <div className="container-tight text-center mb-10 md:mb-16">
           <ScrollReveal>
-            <span className="text-accent font-heading font-semibold text-sm tracking-wider uppercase mb-3 block">How It Works</span>
-            <h2 className="text-2xl sm:text-3xl md:text-4xl font-heading font-bold text-primary mb-4">From Diagnosis to Results in 4 Steps</h2>
+            <span className="text-primary font-semibold text-sm tracking-wide uppercase mb-3 block">How It Works</span>
+            <h2 className="text-2xl sm:text-3xl md:text-4xl font-heading font-bold text-foreground mb-4">From Diagnosis to Results in 4 Steps</h2>
             <p className="text-muted-foreground max-w-lg mx-auto text-sm md:text-base">No guesswork. No unnecessary procedures. A clear path from day one.</p>
           </ScrollReveal>
         </div>
         <div className="container-wide max-w-5xl mx-auto px-5">
           <div className="relative">
             <motion.div
-              className="hidden md:block absolute top-16 left-[10%] right-[10%] h-0.5 origin-left"
+              className="hidden md:block absolute top-6 left-[10%] right-[10%] h-0.5 origin-left"
               initial={{ scaleX: 0 }}
               whileInView={{ scaleX: 1 }}
               viewport={{ once: true, margin: "-60px" }}
               transition={{ duration: 1, delay: 0.3, ease: "easeOut" }}
-              style={{ background: "linear-gradient(90deg, hsl(33 38% 64% / 0), hsl(33 38% 64% / 0.4), hsl(33 38% 64% / 0))" }}
+              style={{ background: "linear-gradient(90deg, hsl(var(--border) / 0), hsl(var(--border)), hsl(var(--border) / 0))" }}
             />
             <div className="grid sm:grid-cols-2 md:grid-cols-4 gap-8">
               {[
@@ -237,14 +251,14 @@ const Index = () => {
                   transition={{ duration: 0.5, delay: 0.2 + i * 0.15, ease: "easeOut" }}
                 >
                   <motion.div
-                    className="w-14 h-14 rounded-2xl bg-accent/10 border-2 border-accent/20 flex items-center justify-center mx-auto mb-5 relative z-10 bg-background"
-                    initial={{ scale: 0, rotate: -20 }}
+                    className="w-12 h-12 rounded-md bg-secondary border border-border flex items-center justify-center mx-auto mb-5 relative z-10"
+                    initial={{ scale: 0, rotate: -10 }}
                     whileInView={{ scale: 1, rotate: 0 }}
                     viewport={{ once: true, margin: "-60px" }}
                     transition={{ duration: 0.5, delay: 0.4 + i * 0.15, type: "spring", stiffness: 200 }}
                   >
                     <motion.span
-                      className="absolute -top-2 -right-2 w-6 h-6 rounded-full bg-accent text-accent-foreground text-xs font-bold flex items-center justify-center"
+                      className="absolute -top-2 -right-2 w-6 h-6 rounded-full bg-primary text-primary-foreground text-xs font-bold flex items-center justify-center border border-background"
                       initial={{ scale: 0 }}
                       whileInView={{ scale: 1 }}
                       viewport={{ once: true }}
@@ -252,9 +266,9 @@ const Index = () => {
                     >
                       {s.num}
                     </motion.span>
-                    <s.icon className="w-6 h-6 text-accent" />
+                    <s.icon className="w-6 h-6 text-primary" />
                   </motion.div>
-                  <h3 className="font-heading font-bold text-primary text-sm md:text-base mb-2">{s.title}</h3>
+                  <h3 className="font-heading font-bold text-foreground text-sm md:text-base mb-2">{s.title}</h3>
                   <p className="text-muted-foreground text-sm leading-relaxed max-w-[200px] mx-auto">{s.desc}</p>
                 </motion.div>
               ))}
@@ -264,11 +278,11 @@ const Index = () => {
       </section>
 
       {/* SERVICES (Problem → What We Do → Result) */}
-      <section className="section-padding bg-muted/30">
+      <section className="section-padding bg-secondary/50">
         <div className="container-tight text-center mb-10 md:mb-16">
           <ScrollReveal>
-            <span className="text-accent font-heading font-semibold text-sm tracking-wider uppercase mb-3 block">Specialized Treatment</span>
-            <h2 className="text-2xl sm:text-3xl md:text-4xl font-heading font-bold text-primary mb-4">Targeted Solutions. Measurable Outcomes.</h2>
+            <span className="text-primary font-semibold text-sm tracking-wide uppercase mb-3 block">Specialized Treatment</span>
+            <h2 className="text-2xl sm:text-3xl md:text-4xl font-heading font-bold text-foreground mb-4">Targeted Solutions. Measurable Outcomes.</h2>
             <p className="text-muted-foreground max-w-lg mx-auto text-sm md:text-base">Every service follows one principle: diagnose accurately, treat precisely, deliver lasting results.</p>
           </ScrollReveal>
         </div>
@@ -276,14 +290,14 @@ const Index = () => {
           {services.map((s, i) => (
             <ScrollReveal key={s.title} delay={i * 0.1}>
               <Link to={s.link} className="group block">
-                <div className="rounded-xl md:rounded-2xl overflow-hidden card-shadow hover-lift bg-background grid md:grid-cols-2 h-full">
+                <div className="rounded-xl border border-border overflow-hidden bg-card grid md:grid-cols-2 h-full shadow-sm transition-shadow hover:shadow-md">
                   <div className="aspect-[16/10] md:aspect-auto overflow-hidden">
                     <img src={s.image} alt={s.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" width={400} height={300} />
                   </div>
                   <div className="p-5 md:p-8 flex flex-col justify-center">
-                    <h3 className="font-heading font-bold text-primary text-lg md:text-xl mb-2">{s.title}</h3>
+                    <h3 className="font-heading font-bold text-foreground text-lg md:text-xl mb-2">{s.title}</h3>
                     <p className="text-muted-foreground text-sm mb-4 md:mb-5 leading-relaxed">{s.desc}</p>
-                    <span className="text-accent font-semibold text-sm flex items-center gap-1.5 group-hover:gap-3 transition-all">
+                    <span className="text-primary font-semibold text-sm flex items-center gap-1.5 group-hover:gap-3 transition-all">
                       {s.cta} <ArrowRight className="w-4 h-4" />
                     </span>
                   </div>
@@ -298,8 +312,8 @@ const Index = () => {
       <section className="section-padding">
         <div className="container-tight text-center mb-10 md:mb-12">
           <ScrollReveal>
-            <span className="text-accent font-heading font-semibold text-sm tracking-wider uppercase mb-3 block">Documented Results</span>
-            <h2 className="text-2xl sm:text-3xl md:text-4xl font-heading font-bold text-primary">Real Patients. Real Outcomes.</h2>
+            <span className="text-primary font-semibold text-sm tracking-wide uppercase mb-3 block">Documented Results</span>
+            <h2 className="text-2xl sm:text-3xl md:text-4xl font-heading font-bold text-foreground">Real Patients. Real Outcomes.</h2>
           </ScrollReveal>
         </div>
         <ScrollReveal>
@@ -338,13 +352,13 @@ const Index = () => {
 
         <div className="container-tight text-center">
           <ScrollReveal>
-            <span className="inline-block bg-background rounded-full px-4 py-1.5 text-sm font-medium text-primary card-shadow mb-6">
+            <span className="inline-block bg-secondary rounded-full px-4 py-1.5 text-sm font-medium text-primary border border-border mb-6">
               Patient Results
             </span>
-            <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-heading font-extrabold text-primary leading-[1.1] mb-2">
+            <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-heading font-extrabold text-foreground leading-[1.1] mb-2">
               They Came in With Pain.
             </h2>
-            <p className="text-xl md:text-2xl lg:text-3xl font-heading text-muted-foreground/50 mb-5 md:mb-6">
+            <p className="text-xl md:text-2xl lg:text-3xl font-heading text-muted-foreground mb-5 md:mb-6">
               They Left With Confidence.
             </p>
             <p className="text-muted-foreground max-w-lg mx-auto mb-8 text-sm md:text-base">
@@ -359,7 +373,7 @@ const Index = () => {
               { name: "Sarah K.", text: "I thought I'd need dentures at 52. Instead, I got implants that look and feel completely real. Best decision of my life.", tag: "Dental Implants" },
             ].map((t, i) => (
               <ScrollReveal key={t.name} delay={i * 0.1}>
-                <div className="bg-background rounded-xl md:rounded-2xl p-5 md:p-6 card-shadow text-left h-full">
+                <div className="bg-card rounded-xl border border-border p-5 md:p-6 shadow-sm text-left h-full">
                   <div className="flex gap-1 mb-3">
                     {Array.from({ length: 5 }).map((_, j) => (
                       <Star key={j} className="w-3.5 h-3.5 fill-accent text-accent" />
@@ -367,8 +381,8 @@ const Index = () => {
                   </div>
                   <p className="text-muted-foreground text-sm leading-relaxed mb-4">"{t.text}"</p>
                   <div className="flex items-center justify-between">
-                    <p className="font-heading font-bold text-primary text-sm">{t.name}</p>
-                    <span className="text-[10px] font-medium text-accent bg-accent/10 rounded-full px-2 py-0.5">{t.tag}</span>
+                    <p className="font-heading font-bold text-foreground text-sm">{t.name}</p>
+                    <span className="text-[10px] font-medium text-primary bg-primary/10 rounded-md px-2 py-0.5">{t.tag}</span>
                   </div>
                 </div>
               </ScrollReveal>
@@ -376,7 +390,7 @@ const Index = () => {
           </div>
 
           <ScrollReveal>
-            <div className="inline-flex items-center gap-2 bg-background rounded-full px-5 py-2.5 card-shadow">
+            <div className="inline-flex items-center gap-2 bg-secondary border border-border rounded-full px-5 py-2.5 shadow-sm">
               <img src="https://www.google.com/favicon.ico" alt="Google" className="w-4 h-4" width={16} height={16} />
               <span className="text-primary font-semibold text-sm">5.0 on Google</span>
               <span className="text-muted-foreground text-sm">• 200+ verified reviews</span>
@@ -398,14 +412,14 @@ const Index = () => {
                 initial={{ opacity: 0, scale: 0.9 }}
                 whileInView={{ opacity: 1, scale: 1 }}
                 viewport={{ once: true }}
-                className="inline-flex items-center gap-2 bg-accent/10 border border-accent/20 rounded-full px-4 py-2 mb-5"
+                className="inline-flex items-center gap-2 bg-secondary border border-border rounded-full px-4 py-2 mb-5"
               >
-                <Shield className="w-4 h-4 text-accent" />
-                <span className="text-sm font-semibold text-accent">Specialist Advantage</span>
+                <Shield className="w-4 h-4 text-primary" />
+                <span className="text-sm font-medium text-foreground">Specialist Advantage</span>
               </motion.div>
-              <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-[2.6rem] font-heading font-extrabold text-primary leading-[1.1] mb-4">
+              <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-[2.6rem] font-heading font-extrabold text-foreground leading-[1.1] mb-4">
                 Why Patients Choose a Periodontist<br className="hidden md:block" />
-                <span className="text-accent"> Over a General Dentist</span>
+                <span className="text-primary"> Over a General Dentist</span>
               </h2>
               <p className="text-muted-foreground max-w-xl mx-auto text-sm md:text-base">
                 A periodontist completes 3+ additional years of surgical residency — focused exclusively on gum disease, bone regeneration, and implant surgery.
@@ -425,16 +439,16 @@ const Index = () => {
               ].map((item, i) => (
                 <ScrollReveal key={item.title} delay={i * 0.1}>
                   <motion.div
-                    whileHover={{ y: -4 }}
-                    className="bg-primary/[0.03] border border-border/30 rounded-2xl p-5 md:p-6 h-full hover:border-accent/30 hover:bg-accent/[0.03] transition-all duration-300 group"
+                    whileHover={{ y: -2 }}
+                    className="bg-card border border-border rounded-xl p-5 md:p-6 h-full hover:border-primary/30 hover:shadow-md transition-all duration-200 group shadow-sm"
                   >
                     <div className="flex items-start justify-between mb-4">
-                      <div className="w-11 h-11 rounded-xl bg-accent/10 flex items-center justify-center group-hover:bg-accent/20 transition-colors">
-                        <item.icon className="w-5 h-5 text-accent" />
+                      <div className="w-10 h-10 rounded-md bg-secondary border border-border flex items-center justify-center group-hover:bg-primary/10 transition-colors">
+                        <item.icon className="w-5 h-5 text-primary" />
                       </div>
-                      <span className="font-heading font-extrabold text-accent/30 text-2xl group-hover:text-accent/50 transition-colors">{item.stat}</span>
+                      <span className="font-heading font-extrabold text-foreground/20 text-xl group-hover:text-primary/40 transition-colors">{item.stat}</span>
                     </div>
-                    <h3 className="font-heading font-bold text-primary text-[15px] mb-2">{item.title}</h3>
+                    <h3 className="font-heading font-bold text-foreground text-[15px] mb-2">{item.title}</h3>
                     <p className="text-sm text-muted-foreground leading-relaxed">{item.desc}</p>
                   </motion.div>
                 </ScrollReveal>
@@ -472,14 +486,14 @@ const Index = () => {
                     whileInView={{ opacity: 1, scale: 1 }}
                     viewport={{ once: true }}
                     transition={{ delay: 0.6, type: "spring" }}
-                    className="absolute -bottom-4 left-1/2 -translate-x-1/2 bg-background rounded-xl px-5 py-3 card-shadow border border-border/50 flex items-center gap-3"
+                    className="absolute -bottom-4 left-1/2 -translate-x-1/2 bg-card rounded-xl px-5 py-3 shadow-md border border-border flex items-center gap-3"
                   >
                     <div className="flex -space-x-2">
-                      <img src={drHai} alt="" className="w-8 h-8 rounded-full border-2 border-background object-cover" />
-                      <img src={drThomas} alt="" className="w-8 h-8 rounded-full border-2 border-background object-cover" />
+                      <img src={drHai} alt="" className="w-8 h-8 rounded-md border-2 border-background object-cover" />
+                      <img src={drThomas} alt="" className="w-8 h-8 rounded-md border-2 border-background object-cover" />
                     </div>
                     <div>
-                      <p className="font-heading font-bold text-primary text-xs">Board-Certified</p>
+                      <p className="font-heading font-medium text-foreground text-xs">Board-Certified</p>
                       <p className="text-[10px] text-muted-foreground">DDS, MS Specialists</p>
                     </div>
                   </motion.div>
@@ -488,7 +502,7 @@ const Index = () => {
                 {/* CTA Buttons */}
                 <div className="space-y-3 pt-4">
                   <Link to="/contact" className="block">
-                    <Button variant="gold" size="lg" className="w-full rounded-xl min-h-[52px] text-base">
+                    <Button variant="hero-primary" size="lg" className="w-full rounded-md min-h-[52px] text-base">
                       Book a 1:1 Consultation <ArrowRight className="w-4 h-4 ml-1" />
                     </Button>
                   </Link>
@@ -512,52 +526,54 @@ const Index = () => {
       </section>
 
       {/* ELIGIBILITY FUNNEL */}
-      <section id="eligibility" className="section-padding bg-muted/50">
+      <section id="eligibility" className="section-padding bg-background border-t border-border">
         <div className="container-tight max-w-xl mx-auto text-center">
           <ScrollReveal>
-            <span className="text-accent font-heading font-semibold text-sm tracking-wider uppercase mb-3 block">Takes Less Than 30 Seconds</span>
-            <h2 className="text-2xl sm:text-3xl md:text-4xl font-heading font-bold text-primary mb-3">Check If You're a Candidate</h2>
+            <span className="text-accent font-semibold text-sm tracking-wide uppercase mb-3 block">Takes Less Than 30 Seconds</span>
+            <h2 className="text-2xl sm:text-3xl md:text-4xl font-heading font-bold text-foreground mb-3">Check If You're a Candidate</h2>
             <p className="text-muted-foreground text-sm mb-6 md:mb-8">No obligation. No commitment. Just answers.</p>
 
             {!showResult ? (
-              <div className="bg-background rounded-xl md:rounded-2xl p-6 md:p-8 card-shadow text-left space-y-5 md:space-y-6">
+              <div className="bg-card rounded-md border border-border p-6 md:p-8 shadow-sm text-left space-y-5 md:space-y-6">
                 <div>
-                  <label className="block font-heading font-semibold text-primary mb-3 text-sm">Are you missing any teeth?</label>
+                  <label className="block font-heading font-semibold text-foreground mb-3 text-sm">Are you missing any teeth?</label>
                   <div className="flex gap-3">
                     {["Yes", "No"].map((v) => (
-                      <button key={v} onClick={() => setEligibility({ ...eligibility, teeth: v })} className={`flex-1 min-h-[48px] rounded-xl border-2 font-semibold text-sm transition-all active:scale-[0.97] ${eligibility.teeth === v ? "border-accent bg-accent/10 text-accent" : "border-border text-muted-foreground hover:border-accent/50"}`}>{v}</button>
+                      <button key={v} onClick={() => setEligibility({ ...eligibility, teeth: v })} className={`flex-1 min-h-[48px] rounded-md border font-medium text-sm transition-all focus:outline-none focus:ring-1 focus:ring-primary ${eligibility.teeth === v ? "border-primary bg-primary/5 text-primary shadow-inner" : "border-border bg-background text-muted-foreground hover:border-primary/40 hover:bg-secondary"}`}>{v}</button>
                     ))}
                   </div>
                 </div>
                 <div>
-                  <label className="block font-heading font-semibold text-primary mb-3 text-sm">Do your gums bleed when brushing?</label>
+                  <label className="block font-heading font-semibold text-foreground mb-3 text-sm">Do your gums bleed when brushing?</label>
                   <div className="flex gap-3">
                     {["Yes", "No"].map((v) => (
-                      <button key={v} onClick={() => setEligibility({ ...eligibility, bleeding: v })} className={`flex-1 min-h-[48px] rounded-xl border-2 font-semibold text-sm transition-all active:scale-[0.97] ${eligibility.bleeding === v ? "border-accent bg-accent/10 text-accent" : "border-border text-muted-foreground hover:border-accent/50"}`}>{v}</button>
+                      <button key={v} onClick={() => setEligibility({ ...eligibility, bleeding: v })} className={`flex-1 min-h-[48px] rounded-md border font-medium text-sm transition-all focus:outline-none focus:ring-1 focus:ring-primary ${eligibility.bleeding === v ? "border-primary bg-primary/5 text-primary shadow-inner" : "border-border bg-background text-muted-foreground hover:border-primary/40 hover:bg-secondary"}`}>{v}</button>
                     ))}
                   </div>
                 </div>
                 <div>
-                  <label className="block font-heading font-semibold text-primary mb-3 text-sm">Estimated treatment budget?</label>
+                  <label className="block font-heading font-semibold text-foreground mb-3 text-sm">Estimated treatment budget?</label>
                   <div className="grid grid-cols-3 gap-2 md:gap-3">
                     {["< $5K", "$5K–$15K", "$15K+"].map((v) => (
-                      <button key={v} onClick={() => setEligibility({ ...eligibility, budget: v })} className={`min-h-[48px] rounded-xl border-2 font-semibold text-xs md:text-sm transition-all active:scale-[0.97] ${eligibility.budget === v ? "border-accent bg-accent/10 text-accent" : "border-border text-muted-foreground hover:border-accent/50"}`}>{v}</button>
+                      <button key={v} onClick={() => setEligibility({ ...eligibility, budget: v })} className={`min-h-[48px] rounded-md border font-medium text-xs md:text-sm transition-all focus:outline-none focus:ring-1 focus:ring-primary ${eligibility.budget === v ? "border-primary bg-primary/5 text-primary shadow-inner" : "border-border bg-background text-muted-foreground hover:border-primary/40 hover:bg-secondary"}`}>{v}</button>
                     ))}
                   </div>
                 </div>
-                <Button variant="gold" className="w-full min-h-[48px]" size="lg" onClick={() => setShowResult(true)} disabled={!eligibility.teeth || !eligibility.bleeding || !eligibility.budget}>
-                  Check My Eligibility
-                </Button>
+                <div className="pt-2">
+                  <Button variant="default" className="w-full min-h-[52px] rounded-md font-medium text-[15px] shadow-sm transition-all" size="lg" onClick={() => setShowResult(true)} disabled={!eligibility.teeth || !eligibility.bleeding || !eligibility.budget}>
+                    Check My Eligibility
+                  </Button>
+                </div>
               </div>
             ) : (
-              <div className="bg-background rounded-xl md:rounded-2xl p-6 md:p-8 card-shadow">
-                <div className="w-16 h-16 rounded-full bg-accent/10 flex items-center justify-center mx-auto mb-4">
+              <div className="bg-card rounded-md border border-border p-6 md:p-8 shadow-sm">
+                <div className="w-16 h-16 rounded-full bg-accent/10 flex items-center justify-center mx-auto mb-4 border border-accent/20">
                   <CheckCircle2 className="w-8 h-8 text-accent" />
                 </div>
-                <h3 className="font-heading font-bold text-primary text-xl mb-2">You Qualify for Treatment</h3>
+                <h3 className="font-heading font-bold text-foreground text-xl mb-2">You Qualify for Treatment</h3>
                 <p className="text-muted-foreground text-sm mb-6">Based on your responses, our specialists can help. The next step is a no-obligation consultation to build your treatment plan.</p>
                 <Link to="/contact">
-                  <Button variant="gold" size="lg" className="w-full min-h-[48px]">Book Your Consultation <ArrowRight className="w-4 h-4 ml-1" /></Button>
+                  <Button variant="default" size="lg" className="w-full min-h-[52px] rounded-full font-medium">Book Your Consultation <ArrowRight className="w-4 h-4 ml-1.5" /></Button>
                 </Link>
               </div>
             )}
@@ -566,13 +582,13 @@ const Index = () => {
       </section>
 
       {/* Social Media Follow */}
-      <section className="py-12 md:py-16 overflow-hidden">
+      <section className="py-12 md:py-16 overflow-hidden bg-background">
         <div className="container-wide px-5 md:px-6 mb-8 md:mb-10">
           <ScrollReveal>
             <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-4">
               <div>
-                <span className="text-accent font-heading font-semibold text-sm tracking-wider uppercase mb-2 block">Follow Along</span>
-                <h2 className="text-2xl sm:text-3xl md:text-4xl font-heading font-bold text-primary">Real Cases. Real Transformations.</h2>
+                <span className="text-primary font-semibold text-sm tracking-wide uppercase mb-2 block">Follow Along</span>
+                <h2 className="text-2xl sm:text-3xl md:text-4xl font-heading font-bold text-foreground">Real Cases. Real Transformations.</h2>
               </div>
               <p className="text-muted-foreground max-w-sm text-sm">Patient before/afters, procedure walkthroughs, and dental tips you won't find anywhere else.</p>
             </div>
@@ -596,24 +612,24 @@ const Index = () => {
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                transition={{ duration: 0.4, delay: i * 0.1 }}
-                whileHover={{ y: -6 }}
+                transition={{ duration: 0.3, delay: i * 0.05 }}
+                whileHover={{ y: -2 }}
                 className="snap-start shrink-0 w-[220px] md:w-[280px] group"
               >
-                <div className="relative rounded-xl md:rounded-2xl overflow-hidden h-[280px] md:h-[320px] card-shadow">
+                <div className="relative rounded-md overflow-hidden h-[280px] md:h-[320px] border border-white/20 shadow-sm">
                   <img src={social.img} alt="" className="absolute inset-0 w-full h-full object-cover" loading="lazy" />
                   <div className={`absolute inset-0 bg-gradient-to-t ${social.color} opacity-60 group-hover:opacity-70 transition-opacity`} />
                   <div className="absolute inset-0 p-4 md:p-5 flex flex-col justify-between text-white">
                     <div className="flex items-center justify-between">
-                      <div className="w-9 h-9 md:w-10 md:h-10 rounded-xl bg-white/20 backdrop-blur-sm flex items-center justify-center">
+                      <div className="w-9 h-9 md:w-10 md:h-10 rounded-md bg-white/20 backdrop-blur-sm flex items-center justify-center">
                         {social.icon}
                       </div>
-                      <span className="text-[10px] md:text-xs font-semibold bg-white/20 backdrop-blur-sm rounded-full px-2.5 py-1">{social.followers} followers</span>
+                      <span className="text-[10px] md:text-xs font-medium bg-white/20 backdrop-blur-sm rounded-md px-2.5 py-1">{social.followers} followers</span>
                     </div>
                     <div>
                       <h3 className="font-heading font-bold text-base md:text-lg mb-0.5">{social.platform}</h3>
-                      <p className="text-white/80 text-xs md:text-sm mb-1">{social.handle}</p>
-                      <p className="text-white/60 text-[11px] md:text-xs">{social.desc}</p>
+                      <p className="text-white/90 text-xs md:text-sm mb-1">{social.handle}</p>
+                      <p className="text-white/80 text-[11px] md:text-xs">{social.desc}</p>
                     </div>
                   </div>
                 </div>
@@ -626,18 +642,18 @@ const Index = () => {
       </section>
 
       {/* URGENCY + CTA */}
-      <section className="section-padding gradient-navy">
+      <section className="section-padding bg-navy border-t border-border">
         <div className="container-tight max-w-xl mx-auto text-center">
           <ScrollReveal>
             <h2 className="text-2xl sm:text-3xl md:text-4xl font-heading font-bold text-primary-foreground mb-4">
               Gum Disease Gets Worse Every Week You Wait.
             </h2>
-            <p className="text-primary-foreground/60 mb-2 text-sm md:text-base">
+            <p className="text-primary-foreground/80 mb-2 text-sm md:text-base">
               Bone loss is irreversible once it progresses. Don't wait until it becomes painful — or expensive.
             </p>
-            <div className="mt-6 md:mt-8">
+            <div className="mt-8">
               <Link to="/contact">
-                <Button variant="gold" size="lg" className="min-h-[48px]">Book Your Consultation Today <ArrowRight className="w-4 h-4 ml-1" /></Button>
+                <Button variant="secondary" size="lg" className="min-h-[48px] w-full sm:w-auto font-medium">Book Your Consultation Today <ArrowRight className="w-4 h-4 ml-2" /></Button>
               </Link>
             </div>
           </ScrollReveal>

@@ -14,7 +14,7 @@ export default {
     },
     extend: {
       fontFamily: {
-        heading: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+        heading: ['Inter', 'system-ui', 'sans-serif'],
         body: ['Inter', 'system-ui', 'sans-serif'],
       },
       colors: {
@@ -92,8 +92,8 @@ export default {
           "100%": { transform: "translateX(0)", opacity: "1" },
         },
         "pulse-glow": {
-          "0%, 100%": { boxShadow: "0 0 20px hsl(33 38% 64% / 0.2)" },
-          "50%": { boxShadow: "0 0 40px hsl(33 38% 64% / 0.4)" },
+          "0%, 100%": { boxShadow: "none" },
+          "50%": { boxShadow: "0 0 10px hsl(var(--ring) / 0.1)" },
         },
       },
       animation: {

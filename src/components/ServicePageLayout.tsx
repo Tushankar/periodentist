@@ -107,7 +107,7 @@ const ServicePageLayout = ({
             className="flex flex-col sm:flex-row items-start sm:items-center gap-5"
           >
             <Link to="/contact">
-              <Button className="bg-[hsl(36_72%_52%)] hover:bg-[hsl(36_72%_46%)] text-white font-semibold rounded-xl px-8 h-12 text-[15px] shadow-[0_0_32px_hsl(36_72%_52%/0.4)] hover:shadow-[0_0_44px_hsl(36_72%_52%/0.6)] transition-all gap-2">
+              <Button className="bg-[hsl(36_72%_52%)] hover:bg-[hsl(36_72%_46%)] text-white font-semibold rounded-full px-8 h-12 text-[15px] shadow-[0_0_32px_hsl(36_72%_52%/0.4)] hover:shadow-[0_0_44px_hsl(36_72%_52%/0.6)] transition-all gap-2">
                 {ctaText} <ArrowRight className="w-4 h-4" />
               </Button>
             </Link>
@@ -212,7 +212,7 @@ const ServicePageLayout = ({
           <h2 className="text-2xl sm:text-3xl md:text-4xl font-heading font-bold text-white mb-4">{ctaTitle}</h2>
           <p className="text-white/45 mb-8 text-sm md:text-[15px]">{ctaDesc}</p>
           <Link to="/contact">
-            <Button className="bg-[hsl(36_72%_52%)] hover:bg-[hsl(36_72%_46%)] text-white font-semibold rounded-xl px-10 h-12 text-[15px] shadow-[0_0_32px_hsl(36_72%_52%/0.35)] hover:shadow-[0_0_44px_hsl(36_72%_52%/0.55)] transition-all gap-2">
+            <Button className="bg-[hsl(36_72%_52%)] hover:bg-[hsl(36_72%_46%)] text-white font-semibold rounded-full px-10 h-12 text-[15px] shadow-[0_0_32px_hsl(36_72%_52%/0.35)] hover:shadow-[0_0_44px_hsl(36_72%_52%/0.55)] transition-all gap-2">
               {ctaButtonText} <ArrowRight className="w-4 h-4" />
             </Button>
           </Link>

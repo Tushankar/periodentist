@@ -126,16 +126,16 @@ const Doctors = () => (
                 transition={{ delay: 0.3 + i * 0.15 }}
                 className="relative group"
               >
-                <div className="w-[160px] sm:w-[200px] md:w-[220px] rounded-2xl overflow-hidden border-2 border-white/10 group-hover:border-[hsl(36_72%_52%/0.5)] transition-colors duration-300">
+                <div className="w-[160px] sm:w-[200px] md:w-[220px] rounded-md overflow-hidden border border-white/20 shadow-sm transition-colors duration-300">
                   <img
                     src={doc.image}
                     alt={`Dr. ${doc.name}`}
                     className="w-full aspect-[3/4] object-cover"
                     loading="lazy"
                   />
-                  <div className="absolute bottom-0 inset-x-0 bg-gradient-to-t from-[hsl(214_85%_5%)] via-[hsl(214_85%_6%/0.7)] to-transparent p-4 pt-12">
+                  <div className="absolute bottom-0 inset-x-0 bg-gradient-to-t from-navy via-navy/70 to-transparent p-4 pt-12">
                     <p className="font-heading font-bold text-white text-sm">Dr. {doc.name.split(" ")[0]}</p>
-                    <p className="text-[hsl(36_72%_58%)] text-xs font-medium">{doc.title}</p>
+                    <p className="text-secondary text-xs font-medium">{doc.title}</p>
                   </div>
                 </div>
               </motion.div>
@@ -151,9 +151,9 @@ const Doctors = () => (
           className="mt-12 grid grid-cols-2 md:grid-cols-4 gap-4"
         >
           {stats.map((s) => (
-            <div key={s.label} className="bg-white/[0.05] rounded-xl p-4 text-center border border-white/8 hover:border-[hsl(36_72%_52%/0.3)] transition-colors">
-              <p className="font-heading font-extrabold text-[hsl(36_72%_58%)] text-2xl md:text-3xl">{s.value}</p>
-              <p className="text-xs text-white/40 mt-1">{s.label}</p>
+            <div key={s.label} className="bg-white/5 rounded-md p-4 text-center border border-white/10 hover:bg-white/10 transition-colors shadow-sm">
+              <p className="font-heading font-bold text-white text-2xl md:text-3xl">{s.value}</p>
+              <p className="text-xs text-white/60 mt-1 uppercase tracking-wide font-medium">{s.label}</p>
             </div>
           ))}
         </motion.div>
@@ -163,11 +163,11 @@ const Doctors = () => (
     </section>
 
     {/* Why a Specialist */}
-    <section className="section-padding">
+    <section className="section-padding bg-background">
       <div className="container-tight text-center mb-10">
         <ScrollReveal>
-          <span className="text-accent font-heading font-semibold text-sm tracking-wider uppercase mb-3 block">Why It Matters</span>
-          <h2 className="text-2xl sm:text-3xl md:text-4xl font-heading font-bold text-primary mb-4">
+          <span className="text-primary font-semibold text-sm tracking-wide uppercase mb-3 block">Why It Matters</span>
+          <h2 className="text-2xl sm:text-3xl md:text-4xl font-heading font-bold text-foreground mb-4">
             Why Choose a Periodontist Over a General Dentist?
           </h2>
           <p className="text-muted-foreground max-w-xl mx-auto text-sm md:text-base">
@@ -182,11 +182,11 @@ const Doctors = () => (
           { icon: Stethoscope, title: "Complex Case Expertise", desc: "From severe bone loss to full-mouth rehabilitation — trained to handle cases general dentists refer out." },
         ].map((item, i) => (
           <ScrollReveal key={item.title} delay={i * 0.1}>
-            <div className="bg-primary/[0.03] rounded-2xl p-6 border border-border/30 h-full hover:border-accent/30 transition-colors">
-              <div className="w-11 h-11 rounded-xl bg-accent/10 flex items-center justify-center mb-4">
+            <div className="bg-card rounded-md p-6 border border-border shadow-sm h-full hover:border-primary/30 transition-colors">
+              <div className="w-11 h-11 rounded-md bg-accent/10 border border-accent/20 flex items-center justify-center mb-4">
                 <item.icon className="w-5 h-5 text-accent" />
               </div>
-              <h3 className="font-heading font-bold text-primary text-[15px] mb-2">{item.title}</h3>
+              <h3 className="font-heading font-bold text-foreground text-[15px] mb-2">{item.title}</h3>
               <p className="text-sm text-muted-foreground leading-relaxed">{item.desc}</p>
             </div>
           </ScrollReveal>
@@ -199,22 +199,22 @@ const Doctors = () => (
     <DoctorCard {...doctors[1]} reversed />
 
     {/* Final CTA */}
-    <section className="section-padding gradient-navy text-center">
+    <section className="section-padding bg-navy border-t border-border text-center">
       <ScrollReveal>
         <div className="container-tight max-w-xl mx-auto">
-          <div className="inline-flex items-center gap-2 bg-primary-foreground/10 rounded-full px-4 py-2 mb-6">
-            <Calendar className="w-4 h-4 text-accent" />
-            <span className="text-sm font-semibold text-primary-foreground">Limited Consultation Slots</span>
+          <div className="inline-flex items-center gap-2 bg-white/10 border border-white/20 rounded-md px-4 py-2 mb-6 shadow-sm">
+            <Calendar className="w-4 h-4 text-white" />
+            <span className="text-sm font-medium text-white">Limited Consultation Slots</span>
           </div>
           <h2 className="text-2xl sm:text-3xl md:text-4xl font-heading font-bold text-primary-foreground mb-4">
             Get a 1:1 Consultation With Your Specialist
           </h2>
-          <p className="text-primary-foreground/60 mb-8 text-sm md:text-base">
+          <p className="text-primary-foreground/70 mb-8 text-sm md:text-base">
             Discuss your case directly with a board-certified periodontist. No referrals needed. No obligation.
           </p>
           <Link to="/contact">
-            <Button variant="gold" size="lg" className="rounded-xl px-10 min-h-[52px] text-base">
-              Book Your 1:1 Consultation <ArrowRight className="w-4 h-4 ml-1" />
+            <Button variant="secondary" size="lg" className="rounded-md font-medium px-10 min-h-[52px]">
+              Book Your 1:1 Consultation <ArrowRight className="w-4 h-4 ml-2" />
             </Button>
           </Link>
         </div>
